@@ -1,0 +1,55 @@
+{
+    "version":1,
+    "author": "ESP32 Wokwi Demo",
+    "editor": "wokwi",
+    "parts": [
+        {
+            "type": "board-esp32-devkit-v1",
+            "id": "esp",
+            "top":0,
+            "left":0,
+            "attrs":{}
+
+        },
+        {
+            "type":"wokwi-led",
+            "id": "led",
+            "top":-10,
+            "left":200,
+            "attrs":{
+                "color": "red"
+            }
+        },
+        {
+            "type":"wokwi-resistor",
+            "id":"resistor",
+            "top":50,
+            "left":200,
+            "attrs":{
+                "value":"220"
+            }
+    
+        }
+    ],
+    "connections": [
+        [
+            "esp:D2",
+            "led:A",
+            "green"
+        ],
+        [
+            "led:C",
+            "resistor:1",
+            "green"
+        ],
+        [
+            "resistor:2",
+            "esp:GND.1",
+            "black"
+
+        ]
+    ]
+
+
+
+}
