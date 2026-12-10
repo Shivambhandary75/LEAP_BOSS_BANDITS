@@ -9,6 +9,9 @@ export default defineConfig({
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
   ],
+  resolve: {
+    alias: { '@':'/src'},
+  },
   server : {
     allowedHosts:['5173-kode-ws-3365d2123.hebbale.academy'],
   }
