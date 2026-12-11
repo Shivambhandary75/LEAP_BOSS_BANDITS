@@ -26,7 +26,7 @@ export const STATUS = {
 
 export const BONUS_PER_LITRE=0.5
 
-export const mlInput=(e0)=>e?{
+export const mlInput=(e)=>e?{
     milk_ec_ms_cm:e.ec,
     ec_quarter_ratio:1+e.changePct /100,
     milk_clots_flakes:e.clots? 1:0 }: { }

@@ -14,7 +14,7 @@ const MSG = {
 
 const session = (u)=> ({
     token : jwt.sign({id: u._id,role:u.role,phone:u.phone,societyCode:u.societyCode},process.env.JWT_SECRET,{
-        expiresIn:process.env.JWT_SECRET}),
+        expiresIn:process.env.JWT_EXPIRES_IN|| '7d'}),
         name: u.name, role: u.role,
         societyCode:u.societyCode,
 })
@@ -88,7 +88,7 @@ async function saveReading(w,ec,tempC){
     const status = w.clots || changePct>20? 'RED': changePct>=10?'YELLOW':'GREEN'
     const entry = await MilkEntry.create({
         farmer: w.farmer , societyCode: w.societyCode,session: w.session,litres:w.litres,
-        ec,tempC,baselineEc,changePct,clots:w.cloths,status,message:MSG[status],operator:w.operator,
+        ec,tempC,baselineEc,changePct,clots:w.clots,status,message:MSG[status],operator:w.operator,
     })
     const open = await VetRequest.findOne({farmer: w.farmer,status :{$in:['booked','visited']}})
     if(status!== 'GREEN'&& !open){
@@ -157,7 +157,7 @@ r.get('/union/summary',auth('union','vet'),async(req,res)=>{
         if(e.status==='GREEN')continue
         villages[e.farmer.village]=(villages[e.farmer.village]||0)+1
         attention[e.farmer.phone]??={
-            ...e.famrer.toObject(),
+            ...e.farmer.toObject(),
             last:entries.filter((x)=>x.farmer.phone===e.farmer.phone).slice(0, 6).map((x)=>x.status),
         
         }
@@ -175,7 +175,7 @@ r.get('/union/summary',auth('union','vet'),async(req,res)=>{
 
 r.patch('/vet/:id',auth('vet','union','farmer'),async(req,res)=>{
     const {withdrawalDays, ...body}=req.body
-    if(withdrawalUntil>0)body.withdrawalUntil= new Date(Date.now()+withdrawalDays*DAY)
+    if(withdrawalDays>0)body.withdrawalUntil= new Date(Date.now()+withdrawalDays*DAY)
         const vet = await VetRequest.findByIdAndUpdate(req.params.id,body)
     if(body.withdrawalUntil){
         await Farmer.updateOne({_id:vet.farmer,'cows.tagId':body.cowTag},{$set:{'cows.$.withdrawalUntil':body.withdrawalUntil}})

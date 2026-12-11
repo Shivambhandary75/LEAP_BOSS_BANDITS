@@ -21,14 +21,14 @@ export default function Union(){
     },[])
     if (!data) return null
     const { societies , attention,villages,vets}=data
-    const sendTips=(village)=>api('/union/awareness',{village}).then
-    ((r)=>toast).success(`care tips sent to ${r.sent} farmers in ${village}`)
+    const sendTips=(village)=>api('/union/awareness',{village})
+    .then((r)=>toast).success(`care tips sent to ${r.sent} farmers in ${village}`)
 
     return (
         <>
         
         <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
-        <Stat label ="Societies" value={societies.length} icons={Building2}/>
+        <Stat label ="Societies" value={societies.length} icon={Building2}/>
         <Stat label="Deliveries (7 days)"value ={societies.reduce((sum,s)=>sum+s.total,0)} icon={Milk}/>
         <Stat label="Open vet visits" value={vets.filter((v)=>v.status !== 'treated').length}icon={Stethoscope}/>    
         
@@ -64,7 +64,7 @@ export default function Union(){
         <Section title = "Farmer needing attention">
             <SimpleTable
                 head={['Farmer','Village','Phone','Last results','']}
-                rows={attention.map((f)=>[ f.name,f.village.f.phone,
+                rows={attention.map((f)=>[ f.name,f.village,f.phone,
                     <div className='flex gap-1'>
                         {f.last.map((s,i)=><Dot key={i} status={s}/>)}
                     </div>,

@@ -32,7 +32,7 @@ export default function Farmer() {
 
   return (
     <div className="mx-auto max-w-md space-y-4">
-      <h1 className="text-2xl font-bold">Namaskara, {farmer?.name} 🙏</h1>
+      <h1 className="text-2xl font-bold">Namaskara, {farmer?.name} </h1>
 
       <div className="grid grid-cols-2 gap-3">
         {['morning', 'evening'].map((session) => {

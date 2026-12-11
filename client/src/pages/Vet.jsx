@@ -22,11 +22,11 @@ export default function Vet(){
                 <div className="grid gap-4 md:grid-cols-2">
             {vets.map((v)=>(<div key={v._id} className="space-y-3 rounded-lg border p-4">
                 <div className="flex justify-between"><p className="font-semi bold">
-                    {v.farmer.name}.{v.farmer.village}</p><Statusbadge status={v.level} />
+                    {v.farmer.name}.{v.farmer.village}</p><StatusBadge status={v.level} />
 
                     </div><p className="text-sm text-muted-foregoundv">
                         {v.farmer.phone}.{v.farmer.cows.map((c)=>`${c.name}`).join(', ')}</p>
-                        <QuickForm fields={VISIT}  button ="Save visit" onSubmit={(visit)=>saved(v._id,visit)}/>
+                        <QuickForm fields={VISIT}  button ="Save visit" onSubmit={(visit)=>save(v._id,visit)}/>
             </div>
     ))}
     </div>
