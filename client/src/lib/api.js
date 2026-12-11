@@ -32,5 +32,10 @@ export const mlInput=(e0)=>e?{
     milk_clots_flakes:e.clots? 1:0 }: { }
 
     export const COW_CHECK=[
-        ['days_in_milk','Days sice calving'],[]
+        ['days_in_milk','Days sice calving'],['body_temp_c','Body Temperature C'],[
+        
+        ]
     ]
+
+    export const day = (d)=> new Date(d).toLocaleDateString('en-IN', {day:'numeric',month:'short'})
+    export const time = (d)=>new Date(d).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})

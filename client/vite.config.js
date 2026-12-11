@@ -13,6 +13,6 @@ export default defineConfig({
     alias: { '@':'/src'},
   },
   server : {
-    allowedHosts:['5173-kode-ws-3365d2123.hebbale.academy'],
+    allowedHosts:['5173-kode-ws-ec1b3c22b.hebbale.academy'],
   }
 })
